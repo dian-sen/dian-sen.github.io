@@ -17,6 +17,7 @@ on:
       - 'hub_build.mjs'
       - 'hub_verify.mjs'
       - 'index.html'
+      - 'README.md'
       - '.github/workflows/hub.yml'
 
 permissions:
@@ -42,6 +43,9 @@ jobs:
         with:
           node-version: '20'
 
+      - name: Self-test generator
+        run: node hub_selftest.mjs .
+
       - name: Regenerate index.html
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -60,7 +64,7 @@ jobs:
             echo 'changed=false' >> "$GITHUB_OUTPUT"
           else
             git add index.html
-            git commit -m "chore(hub): 自动刷新导航 $(date -u +%Y-%m-%d)"
+            git commit -m "chore(hub): 自动刷新导航 $(date -u +%Y-%m-%d) [skip ci]"
             git push
             echo 'changed=true' >> "$GITHUB_OUTPUT"
           fi
