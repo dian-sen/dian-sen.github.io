@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="dian-sen 的主站导航：汇总所有 GitHub Pages 在线项目站点与开源仓库，含 ExcelWorkbench 离线表格工作台、facex 小米穿戴固件表盘提取。">
+  <title>dian-sen · 项目导航</title>
+  <style>
+    :root { --ink:#1d3331; --ink-soft:#5b7470; --mute:#8fa39d; --line:#e2ece8; --bg:#f6faf8; --card:#fff; --accent:#167e74; --accent-soft:#eaf6f1; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--ink); font: 15px/1.7 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; -webkit-font-smoothing: antialiased; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px 64px; }
+    header.top { padding: 64px 0 36px; border-bottom: 1px solid var(--line); }
+    .eyebrow { margin: 0 0 12px; color: var(--mute); font-size: 11px; letter-spacing: 3px; text-transform: uppercase; }
+    h1 { margin: 0; font-size: 34px; letter-spacing: -1px; line-height: 1.25; }
+    h1 em { color: var(--accent); font-style: normal; }
+    .lede { max-width: 680px; margin: 14px 0 0; color: var(--ink-soft); font-size: 14px; }
+    .top-meta { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 22px; font-size: 12px; color: var(--mute); }
+    .top-meta i { display: inline-block; width: 5px; height: 5px; margin-right: 6px; border-radius: 50%; background: #38a482; vertical-align: 2px; }
+    h2.section { margin: 52px 0 4px; font-size: 13px; letter-spacing: 2px; color: var(--mute); text-transform: uppercase; font-weight: 600; }
+    .section-note { margin: 0 0 20px; color: var(--mute); font-size: 12px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 18px; }
+    .card { display: flex; flex-direction: column; padding: 22px 22px 18px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease; }
+    .card:hover { transform: translateY(-2px); border-color: #bfded5; box-shadow: 0 10px 24px rgba(22, 126, 116, .10); }
+    .card-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+    .card-head strong { font-size: 18px; letter-spacing: -.3px; }
+    .badge { flex: none; padding: 2px 9px; border-radius: 20px; background: var(--accent-soft); color: var(--accent); font-size: 10px; letter-spacing: .5px; }
+    .card p { margin: 0 0 14px; color: var(--ink-soft); font-size: 13px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 16px; padding: 0; list-style: none; }
+    .tags li { padding: 2px 8px; border: 1px solid var(--line); border-radius: 4px; color: var(--mute); font-size: 11px; }
+    .site-url { display: block; margin: 0 0 14px; color: var(--mute); font-size: 11px; word-break: break-all; }
+    .card-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+    .btn { display: inline-block; padding: 7px 14px; border: 1px solid transparent; border-radius: 6px; font-size: 12px; font-weight: 600; }
+    .btn:hover { text-decoration: none; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: #0f6a61; }
+    .btn-ghost { border-color: #cfe3dc; color: var(--accent); background: #fff; }
+    .btn-ghost:hover { background: #f1f8f5; }
+    ul.repos { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+    ul.repos li { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; padding: 13px 2px; border-bottom: 1px solid var(--line); }
+    ul.repos li > div { min-width: 0; }
+    ul.repos b { font-size: 13px; font-weight: 600; }
+    ul.repos small { display: block; color: var(--mute); font-size: 11px; line-height: 1.6; }
+    ul.repos span.lang { flex: none; color: var(--mute); font-size: 11px; white-space: nowrap; }
+    footer.foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 18px; margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--mute); font-size: 11px; }
+    @media (max-width: 640px) { .wrap { padding: 0 16px 48px; } header.top { padding: 44px 0 26px; } h1 { font-size: 26px; } .grid { grid-template-columns: 1fr; } ul.repos li { flex-direction: column; gap: 2px; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <p class="eyebrow">DIAN-SEN · PROJECT HUB</p>
+      <h1>把散落的小工具，<em>收进一个门厅。</em></h1>
+      <p class="lede">这里是 dian-sen 的主站导航，汇总所有通过 GitHub Pages 免费托管上线的项目站点，以及暂未建站的开源仓库。卡片直达在线地址，旁边按钮回到源码。</p>
+      <div class="top-meta">
+        <span><i></i>纯静态托管 · GitHub Pages</span>
+        <span><i></i>无需账号 · 打开即用</span>
+        <span><i></i>源码与站点同仓</span>
+      </div>
+    </header>
+
+    <h2 class="section">在线站点</h2>
+    <p class="section-note">已上线，可直接访问。</p>
+    <div class="grid">
+      <article class="card">
+        <div class="card-head"><strong>ExcelWorkbench</strong><span class="badge">网页版 v0.4.1</span></div>
+        <p>离线表格工作台：多来源回填、表内 / 两表查重、多表合并、多列日期转换与两列补齐。工作簿只在浏览器内存中处理，不上传、不遥测，无需安装。</p>
+        <ul class="tags"><li>纯前端</li><li>Excel 数据整理</li><li>离线可用</li></ul>
+        <span class="site-url">dian-sen.github.io/excel-workbench/</span>
+        <div class="card-links">
+          <a class="btn btn-primary" href="https://dian-sen.github.io/excel-workbench/">打开站点 ↗</a>
+          <a class="btn btn-ghost" href="https://github.com/dian-sen/excel-workbench">源码仓库</a>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-head"><strong>facex</strong><span class="badge">Web 版</span></div>
+        <p>从小米穿戴固件里提取可安装的表盘 .bin 文件，浏览器内直接跑；同一仓库还提供命令行工具、校验记录与版本发布。</p>
+        <ul class="tags"><li>固件解析</li><li>小米穿戴</li><li>浏览器内运行</li></ul>
+        <span class="site-url">dian-sen.github.io/facex/</span>
+        <div class="card-links">
+          <a class="btn btn-primary" href="https://dian-sen.github.io/facex/">打开站点 ↗</a>
+          <a class="btn btn-ghost" href="https://github.com/dian-sen/facex">源码仓库</a>
+        </div>
+      </article>
+    </div>
+
+    <h2 class="section">自研项目</h2>
+    <p class="section-note">公开仓库，暂未建站，源码与文档都在 GitHub。</p>
+    <ul class="repos">
+      <li><div><b><a href="https://github.com/dian-sen/HowToLiveBetter">HowToLiveBetter</a></b><small>按性价比排序的循证生活指南：长寿防病、急救、理财、法律红线、医保社保、育儿与出国务工；每条写明成本、收益、证据等级与原始出处。</small></div><span class="lang">文档站</span></li>
+      <li><div><b><a href="https://github.com/dian-sen/mi-fitness-band-spoof">mi-fitness-band-spoof</a></b><small>表盘商店机型选择：小米运动健康 Modern LSPosed 模块，支持 3.59.1 / 3.59.2 / 3.61.0。</small></div><span class="lang">Java</span></li>
+      <li><div><b><a href="https://github.com/dian-sen/MiFitDeviceMask">MiFitDeviceMask</a></b><small>小米运动健康 LSPosed 测试模块（libxposed API 102）：表盘商店直取与本地表盘直装实验，功能尚在实现中。</small></div><span class="lang">Java</span></li>
+      <li><div><b><a href="https://github.com/dian-sen/WatchfaceMaker">WatchfaceMaker</a></b><small>面向新手的 小米手环表盘制作工具，基于 Watchface Studio 的独立 Android 应用。</small></div><span class="lang">Dart</span></li>
+      <li><div><b><a href="https://github.com/dian-sen/XiaomiWatchfaceInstaller">XiaomiWatchfaceInstaller</a></b><small>只读的表盘提取与外部安装器交接，优先适配 小米手环 9 Pro。</small></div><span class="lang">Dart</span></li>
+      <li><div><b><a href="https://github.com/dian-sen/OnePlus_15_Game_Mirror_Technical_Specification">OnePlus 15 游戏镜像技术规范</a></b><small>一加 15 类红魔游戏空间画面提取功能的技术拆解与规格说明。</small></div><span class="lang">Java</span></li>
+      <li><div><b><a href="https://github.com/dian-sen/oronbox-personal-builder">oronbox-personal-builder</a></b><small>为加密的 OronBox 个人版 Android 构建提供公开 Actions 运行器。</small></div><span class="lang">Python</span></li>
+      <li><div><b><a href="https://github.com/dian-sen/cfip">cfip</a></b><small>自用 Cloudflare 优选 IP 数据与生成脚本。</small></div><span class="lang">Python</span></li>
+      <li><div><b><a href="https://github.com/dian-sen/singbox-ruleset">singbox-ruleset</a></b><small>自用的 sing-box 规则集。</small></div><span class="lang">Shell</span></li>
+    </ul>
+
+    <h2 class="section">Fork 与参考</h2>
+    <p class="section-note">从上游同步的仓库，仅作学习与使用参考。</p>
+    <ul class="repos">
+      <li><div><b><a href="https://github.com/dian-sen/NetProxy-Magisk">NetProxy-Magisk</a></b><small>基于 sing-box 内核的 Android 代理 Magisk 模块，一键启停透明代理。</small></div><span class="lang">Go</span></li>
+      <li><div><b><a href="https://github.com/dian-sen/Magisk_AsoulOpt">Magisk_AsoulOpt</a></b><small>Android root 环境下的 Magisk 模块。</small></div><span class="lang">Shell</span></li>
+      <li><div><b><a href="https://github.com/dian-sen/FlClash">FlClash</a></b><small>基于 ClashMeta 的多平台代理客户端，开源无广告。</small></div><span class="lang">Dart</span></li>
+      <li><div><b><a href="https://github.com/dian-sen/proton.me">proton.me</a></b><small>edgetunnel2 的 VLESS / Trojan / SS 多功能面板。</small></div><span class="lang">JS</span></li>
+      <li><div><b><a href="https://github.com/dian-sen/heart-rate-server">heart-rate-server</a></b><small>实时心率数据监测与共享系统，Redis 实时存储 + GORM，支持 Docker 部署。</small></div><span class="lang">Go</span></li>
+      <li><div><b><a href="https://github.com/dian-sen/LSPosed">LSPosed</a></b><small>LSPosed Framework 上游镜像。</small></div><span class="lang">Java</span></li>
+      <li><div><b><a href="https://github.com/Xposed-Modules-Repo/io.github.dian_sen.bandspoof">Xposed 模块发布页</a></b><small>表盘商店机型选择模块在 Xposed-Modules-Repo 组织下的发布仓库。</small></div><span class="lang">Java</span></li>
+    </ul>
+
+    <footer class="foot">
+      <span>主站由仓库 <a href="https://github.com/dian-sen/dian-sen.github.io">dian-sen.github.io</a> 的 index.html 手动维护，push 到 main 后 GitHub Pages 自动重建。</span>
+      <span><a href="https://github.com/dian-sen">github.com/dian-sen</a></span>
+    </footer>
+  </div>
+</body>
+</html>
