@@ -1,0 +1,79 @@
+name: Refresh project hub
+
+# 主站 https://dian-sen.github.io/ 的自动维护：
+# 1) hub.data.json / 脚本变更、手动触发、每天定时 -> 按配置 + 仓库与 Pages 状态重新生成 index.html
+# 2) 其他仓库 Pages 部署完成后通过 repository_dispatch(pages-deployed) 立刻刷新
+# 3) 生成内容有变化才提交，没变化也能照常重新部署（幂等）
+on:
+  repository_dispatch:
+    types: [pages-deployed]
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'hub.data.json'
+      - 'hub_build.mjs'
+      - 'hub_verify.mjs'
+      - 'index.html'
+      - '.github/workflows/hub.yml'
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: hub-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Regenerate index.html
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node hub_build.mjs .
+
+      - name: Verify structure
+        run: node hub_verify.mjs .
+
+      - name: Commit if changed
+        id: commit
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if git diff --quiet -- index.html; then
+            echo 'index.html 无变化，跳过提交'
+            echo 'changed=false' >> "$GITHUB_OUTPUT"
+          else
+            git add index.html
+            git commit -m "chore(hub): 自动刷新导航 $(date -u +%Y-%m-%d)"
+            git push
+            echo 'changed=true' >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Stage site files
+        run: |
+          mkdir -p _site
+          cp index.html _site/
+          [ -f README.md ] && cp README.md _site/ || true
+          touch _site/.nojekyll
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
