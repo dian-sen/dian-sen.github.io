@@ -16,6 +16,7 @@ on:
       - 'hub.data.json'
       - 'hub_build.mjs'
       - 'hub_verify.mjs'
+      - 'hub_selftest.mjs'
       - 'index.html'
       - 'README.md'
       - '.github/workflows/hub.yml'
