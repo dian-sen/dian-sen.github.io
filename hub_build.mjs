@@ -34,6 +34,13 @@ async function api(p) {
 }
 
 async function listRepos() {
+  // 仅用于本地/CI 测试：用固定数据代替真实 API，验证新增仓库与站点会被自动收录
+  if (process.env.HUB_FIXTURE_REPOS) {
+    const fixture = JSON.parse(fs.readFileSync(process.env.HUB_FIXTURE_REPOS, 'utf8'));
+    const visible = fixture.filter((r) => !r.private && !r.archived);
+    log.push('FIXTURE 模式: ' + fixture.length + ' 个仓库，可见 ' + visible.length);
+    return visible;
+  }
   const all = [];
   for (let page = 1; page <= 10; page += 1) {
     const batch = await api('/users/' + OWNER + '/repos?per_page=100&type=owner&page=' + page);
